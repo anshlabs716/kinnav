@@ -14,14 +14,12 @@ It is the merge of two projects by the same author:
 
 - **GeoNav** — the maps and navigation app (the base you are looking at).
 - **Luogo** — the location-sharing engine, ported into KinNav's `:family`
-  module. See [`MERGE_NOTES.md`](MERGE_NOTES.md) for exactly what came from
-  where and what changed.
+  module.
 
 ## 📑 Table of Contents
 
 - [🚀 What works today](#-what-works-today)
 - [👥 Location sharing](#-location-sharing)
-- [🧱 Project structure](#-project-structure)
 - [🌍 Built With](#-built-with)
 - [🔐 Philosophy](#-philosophy)
 - [🛠️ Building](#️-building)
@@ -56,7 +54,7 @@ its own** until you turn it on.
   per-circle key. Keys are exchanged through invites, never sent to the server.
 * **Relay-only.** Circles sync through an optional relay that only ever forwards
   ciphertext. The default relay is Luogo's; you can point KinNav at your own.
-  (Luogo's LAN transport was not ported — see `MERGE_NOTES.md`.)
+  (Luogo's LAN transport was not ported.)
 * **Precision control.** Round your shared position to a grid (100 m, 500 m,
   1 km, or precise) before it is encrypted; recipients' "±" honestly reflects
   the coarsening.
@@ -97,124 +95,6 @@ Requires JDK 21 and the Android SDK (platform 35, build-tools 35).
 
 The `-PrelayOnly=true` flag skips the Android modules so the relay (and its
 Docker image) can be built on a plain JVM machine.
-
-## 📁 Project Files
-
-```text
-kinnav/
-├── .editorconfig
-├── .gitattributes
-├── .github/
-│   ├── CODEOWNERS
-│   ├── CONTRIBUTING.md
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.yml
-│   │   ├── config.yml
-│   │   ├── feature_request.yml
-│   │   └── question.yml
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   ├── release.yml
-│   └── workflows/
-│       ├── android-ci.yml
-│       ├── android-tests.yml
-│       ├── ci.yml
-│       ├── dependency-review.yml
-│       ├── links.yml
-│       ├── markdown-lint.yml
-│       ├── release.yml
-│       └── security.yml
-├── .gitignore
-├── .markdownlint-cli2.jsonc
-├── app/
-│   ├── build.gradle.kts
-│   ├── proguard-rules.pro
-│   └── src/
-│       └── main/
-├── build.gradle.kts
-├── CHANGELOG.md
-├── CITATION.cff
-├── CODE_OF_CONDUCT.md
-├── COMPATIBILITY.md
-├── CONTRIBUTING.md
-├── DATA_SOURCES.md
-├── docs/
-│   ├── adr/
-│   │   └── README.md
-│   ├── android-auto.md
-│   ├── architecture.md
-│   ├── attribution-requirements.md
-│   ├── building.md
-│   ├── compatibility.md
-│   ├── configuration.md
-│   ├── data-providers.md
-│   ├── dependencies.md
-│   ├── development.md
-│   ├── faq.md
-│   ├── index.md
-│   ├── location-and-positioning.md
-│   ├── map-downloads.md
-│   ├── map-rendering.md
-│   ├── map-updates.md
-│   ├── navigation-profiles.md
-│   ├── offline-maps.md
-│   ├── privacy-and-networking.md
-│   ├── provider-licences.md
-│   ├── releasing.md
-│   ├── routing.md
-│   ├── satellite-imagery.md
-│   ├── search.md
-│   ├── storage-management.md
-│   ├── test-matrix.md
-│   ├── testing.md
-│   ├── third-party-dependencies.md
-│   └── troubleshooting.md
-├── family/
-│   ├── build.gradle.kts
-│   ├── consumer-rules.pro
-│   └── src/
-│       ├── main/
-│       └── test/
-├── fastlane/
-│   └── metadata/
-│       └── android/
-├── gradle/
-│   ├── libs.versions.toml
-│   └── wrapper/
-│       ├── gradle-wrapper.jar
-│       └── gradle-wrapper.properties
-├── gradle.properties
-├── gradlew
-├── gradlew.bat
-├── LICENSE
-├── MAP_ATTRIBUTION.md
-├── MERGE_NOTES.md
-├── metadata/
-│   └── org.geonav.app.yml
-├── metadata.json
-├── PRIVACY.md
-├── README.md
-├── relay/
-│   ├── build.gradle.kts
-│   ├── Dockerfile
-│   ├── README.md
-│   └── src/
-│       └── main/
-├── ROADMAP.md
-├── SECURITY.md
-├── settings.gradle.kts
-├── shared/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/
-│       └── test/
-├── src/
-│   └── assets/
-│       └── images/
-├── SUPPORT.md
-└── THIRD_PARTY_NOTICES.md
-```
-
----
 
 ## 📜 License
 

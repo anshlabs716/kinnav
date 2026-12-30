@@ -77,7 +77,7 @@ dependencies {
     implementation(libs.androidx.car.app)
     implementation(libs.androidx.car.app.projected)
 
-    // Location sharing with contacts, ported from Luogo-FOSS (see MERGE_NOTES.md)
+    // Location sharing with contacts, ported from Luogo-FOSS
     implementation(project(":family"))
 
     testImplementation(libs.junit)
